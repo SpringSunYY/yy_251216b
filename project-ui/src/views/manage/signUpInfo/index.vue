@@ -117,9 +117,9 @@
       <el-table-column type="selection" width="55" align="center"/>
       <el-table-column label="报名编号" align="center" v-if="columns[0].visible" prop="id"/>
       <el-table-column label="项目" :show-overflow-tooltip="true" align="center" v-if="columns[1].visible"
-                       prop="projectId"/>
+                       prop="projectName"/>
       <el-table-column label="用户" :show-overflow-tooltip="true" align="center" v-if="columns[2].visible"
-                       prop="userId"/>
+                       prop="userName"/>
       <el-table-column label="报名原因" :show-overflow-tooltip="true" align="center" v-if="columns[3].visible"
                        prop="reason"/>
       <el-table-column label="报名时间" align="center" v-if="columns[4].visible" prop="signUpTime" width="180">
@@ -133,7 +133,7 @@
         </template>
       </el-table-column>
       <el-table-column label="审核用户" :show-overflow-tooltip="true" align="center" v-if="columns[6].visible"
-                       prop="auditUserId"/>
+                       prop="auditUserName"/>
       <el-table-column label="审核时间" align="center" v-if="columns[7].visible" prop="auditTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.auditTime, '{y}-{m}-{d}') }}</span>

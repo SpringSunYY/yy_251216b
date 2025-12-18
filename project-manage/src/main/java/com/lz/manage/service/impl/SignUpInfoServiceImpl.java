@@ -3,6 +3,8 @@ package com.lz.manage.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.lz.common.annotation.DataScope;
+import com.lz.common.core.domain.entity.SysUser;
 import com.lz.common.exception.ServiceException;
 import com.lz.common.utils.DateUtils;
 import com.lz.common.utils.SecurityUtils;
@@ -18,6 +20,7 @@ import com.lz.manage.model.enums.SignUpStatusEnum;
 import com.lz.manage.model.vo.signUpInfo.SignUpInfoVo;
 import com.lz.manage.service.IProjectInfoService;
 import com.lz.manage.service.ISignUpInfoService;
+import com.lz.system.service.ISysUserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -48,6 +51,9 @@ public class SignUpInfoServiceImpl extends ServiceImpl<SignUpInfoMapper, SignUpI
     @Resource
     private IProjectInfoService projectInfoService;
 
+    @Resource
+    private ISysUserService sysUserService;
+
     {
         validator = SpringUtils.getBean(Validator.class);
     }
@@ -71,9 +77,25 @@ public class SignUpInfoServiceImpl extends ServiceImpl<SignUpInfoMapper, SignUpI
      * @param signUpInfo 报名
      * @return 报名
      */
+    @DataScope(deptAlias = "tb_sign_up_info", userAlias = "tb_sign_up_info")
     @Override
     public List<SignUpInfo> selectSignUpInfoList(SignUpInfo signUpInfo) {
-        return signUpInfoMapper.selectSignUpInfoList(signUpInfo);
+        List<SignUpInfo> signUpInfos = signUpInfoMapper.selectSignUpInfoList(signUpInfo);
+        for (SignUpInfo info : signUpInfos) {
+            ProjectInfo projectInfo = projectInfoService.selectProjectInfoById(info.getProjectId());
+            if (StringUtils.isNotNull(projectInfo)) {
+                info.setProjectName(projectInfo.getProjectName());
+            }
+            SysUser sysUser = sysUserService.selectUserById(info.getUserId());
+            if (StringUtils.isNotNull(sysUser)) {
+                info.setUserName(sysUser.getUserName());
+            }
+            SysUser auditUser = sysUserService.selectUserById(info.getAuditUserId());
+            if (StringUtils.isNotNull(auditUser)) {
+                info.setAuditUserName(auditUser.getUserName());
+            }
+        }
+        return signUpInfos;
     }
 
     /**

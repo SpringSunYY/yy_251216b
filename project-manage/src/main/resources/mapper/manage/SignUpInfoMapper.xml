@@ -3,7 +3,7 @@
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.lz.manage.mapper.SignUpInfoMapper">
-    
+
     <resultMap type="SignUpInfo" id="SignUpInfoResult">
         <result property="id"    column="id"    />
         <result property="projectId"    column="project_id"    />
@@ -25,15 +25,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectSignUpInfoList" parameterType="SignUpInfo" resultMap="SignUpInfoResult">
         <include refid="selectSignUpInfoVo"/>
-        <where>  
-            <if test="id != null "> and id = #{id}</if>
-            <if test="projectId != null "> and project_id = #{projectId}</if>
-            <if test="userId != null "> and user_id = #{userId}</if>
-            <if test="signUpStatus != null  and signUpStatus != ''"> and sign_up_status = #{signUpStatus}</if>
-            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and DATE_FORMAT(create_time, '%Y-%m-%d') between #{params.beginCreateTime} and #{params.endCreateTime}</if>
+        <where>
+            <if test="id != null ">and id = #{id}</if>
+            <if test="projectId != null ">and project_id = #{projectId}</if>
+            <if test="userId != null ">and user_id = #{userId}</if>
+            <if test="signUpStatus != null  and signUpStatus != ''">and sign_up_status = #{signUpStatus}</if>
+            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''">
+                and DATE_FORMAT(create_time, '%Y-%m-%d') between #{params.beginCreateTime} and #{params.endCreateTime}
+            </if>
+            <!-- 数据范围过滤 -->
+            ${params.dataScope}
         </where>
+        order by create_time desc
     </select>
-    
+
     <select id="selectSignUpInfoById" parameterType="Long" resultMap="SignUpInfoResult">
         <include refid="selectSignUpInfoVo"/>
         where id = #{id}
@@ -92,7 +97,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteSignUpInfoByIds" parameterType="String">
-        delete from tb_sign_up_info where id in 
+        delete from tb_sign_up_info where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>

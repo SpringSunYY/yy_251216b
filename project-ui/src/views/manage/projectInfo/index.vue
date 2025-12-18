@@ -271,7 +271,7 @@ export default {
     return {
       //表格展示列
       columns: [
-        {key: 0, label: '项目编号', visible: true},
+        {key: 0, label: '项目编号', visible: false},
         {key: 1, label: '项目名称', visible: true},
         {key: 2, label: '名额限制', visible: true},
         {key: 3, label: '报名人数', visible: true},
@@ -280,9 +280,9 @@ export default {
         {key: 6, label: '开始时间', visible: true},
         {key: 7, label: '结束时间', visible: true},
         {key: 8, label: '创建人', visible: true},
-        {key: 9, label: '描述', visible: true},
+        {key: 9, label: '描述', visible: false},
         {key: 10, label: '创建时间', visible: true},
-        {key: 11, label: '更新时间', visible: true},
+        {key: 11, label: '更新时间', visible: false},
       ],
       // 遮罩层
       loading: true,
