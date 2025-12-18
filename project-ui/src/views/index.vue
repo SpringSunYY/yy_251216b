@@ -35,6 +35,19 @@
       </el-row>
     </div>
 
+    <el-row :gutter="32" v-if="isStatistics">
+      <el-col :span="12">
+        <div class="chart-wrapper">
+          <PieChart :chart-data="projectStatisticsData" :chart-title="projectStatisticsName"/>
+        </div>
+      </el-col>
+      <el-col :span="12">
+        <div class="chart-wrapper">
+          <BarAutoCarouselCharts/>
+        </div>
+      </el-col>
+    </el-row>
+    <p style="margin-top: 20px;text-align: center;font-size: 24px;font-weight: bold">项目信息</p>
     <!-- 项目卡片列表 -->
     <div class="project-list">
       <el-row :gutter="24">
@@ -189,12 +202,20 @@
 <script>
 import {listProjectInfo} from "@/api/manage/projectInfo";
 import {addSignUpInfo} from "@/api/manage/signUpInfo";
+import PieChart from "@/components/Echarts/PieChart.vue";
+import BarAutoCarouselCharts from "@/components/Echarts/BarAutoCarouselCharts.vue";
+import {projectStatistics} from "@/api/manage/statistics";
+import {checkPermi} from "@/utils/permission";
 
 export default {
   name: "Index",
+  components: {BarAutoCarouselCharts, PieChart},
   dicts: ["project_status", "sign_up_status"],
   data() {
     return {
+      isStatistics: false,
+      projectStatisticsData: [],
+      projectStatisticsName: "项目报名统计",
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -244,11 +265,13 @@ export default {
     };
   },
   created() {
+    this.isStatistics=checkPermi(["manage:statistics"])
     this.getList(false);
     // 监听滚动做下拉加载
     if (typeof window !== "undefined") {
       window.addEventListener("scroll", this.handleScroll, {passive: true});
     }
+    this.getStatisticsData();
   },
   beforeDestroy() {
     if (typeof window !== "undefined") {
@@ -256,6 +279,17 @@ export default {
     }
   },
   methods: {
+    getStatisticsData() {
+      if (this.isStatistics){
+        this.getProjectStatisticsData()
+      }
+    },
+    getProjectStatisticsData() {
+
+      projectStatistics(this.queryParams).then(res => {
+        this.projectStatisticsData = res.data;
+      })
+    },
     /** 时间格式化 */
     formatDate(val) {
       if (!val) return "--";
@@ -298,6 +332,7 @@ export default {
     handleSearch() {
       this.queryParams.pageNum = 1;
       this.finished = false;
+      this.getStatisticsData()
       this.getList(false);
     },
     /** 加载更多（点击或滚动触发） */
@@ -419,6 +454,13 @@ export default {
 
 .home-status-select {
   width: 100%;
+}
+
+.chart-wrapper {
+  background: #fff;
+  padding: 16px 16px 0;
+  margin-bottom: 32px;
+  height: 400px;
 }
 
 .project-list {
