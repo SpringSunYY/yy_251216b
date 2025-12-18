@@ -215,8 +215,8 @@ export default {
     return {
       isStatistics: false,
       projectStatisticsData: [],
-      projectStatisticsName: "项目报名统计",
-      signUpStatisticsData: [],
+      projectStatisticsName: "项目报名通过率",
+      signUpStatisticsData: {},
       signUpStatisticsName: "项目报名统计",
       // 查询参数
       queryParams: {
