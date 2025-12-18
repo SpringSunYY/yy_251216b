@@ -234,6 +234,12 @@
                 <version>${project.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.lz</groupId>
+                <artifactId>project-manage</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -244,6 +250,7 @@
         <module>project-quartz</module>
         <module>project-generator</module>
         <module>project-common</module>
+        <module>project-manage</module>
     </modules>
     <packaging>pom</packaging>
 
