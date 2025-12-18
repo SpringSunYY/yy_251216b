@@ -1,14 +1,13 @@
 package com.lz.manage.model.vo.signUpInfo;
 
-import java.io.Serializable;
-import java.util.Date;
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Data;
-import com.lz.common.annotation.Excel;
-import org.springframework.beans.BeanUtils;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.lz.manage.model.domain.SignUpInfo;
+import lombok.Data;
+import org.springframework.beans.BeanUtils;
+
+import java.io.Serializable;
+import java.util.Date;
+
 /**
  * 报名Vo对象 tb_sign_up_info
  *
@@ -16,52 +15,78 @@ import com.lz.manage.model.domain.SignUpInfo;
  * @date 2025-12-18
  */
 @Data
-public class SignUpInfoVo implements Serializable
-{
+public class SignUpInfoVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /** 报名编号 */
+    /**
+     * 报名编号
+     */
     private Long id;
 
-    /** 项目 */
+    /**
+     * 项目
+     */
     private Long projectId;
+    private String projectName;
 
-    /** 用户 */
+    /**
+     * 用户
+     */
     private Long userId;
+    private String userName;
 
-    /** 报名原因 */
+    /**
+     * 报名原因
+     */
     private String reason;
 
-    /** 报名时间 */
+    /**
+     * 报名时间
+     */
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date signUpTime;
 
-    /** 报名状态 */
+    /**
+     * 报名状态
+     */
     private String signUpStatus;
 
-    /** 审核用户 */
+    /**
+     * 审核用户
+     */
     private Long auditUserId;
+    private String auditUserName;
 
-    /** 审核时间 */
+    /**
+     * 审核时间
+     */
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date auditTime;
 
-    /** 审核原因 */
+    /**
+     * 审核原因
+     */
     private String auditRemark;
 
-    /** 描述 */
+    /**
+     * 描述
+     */
     private String remark;
 
-    /** 创建时间 */
+    /**
+     * 创建时间
+     */
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date createTime;
 
-    /** 更新时间 */
+    /**
+     * 更新时间
+     */
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date updateTime;
 
 
-     /**
+    /**
      * 对象转封装类
      *
      * @param signUpInfo SignUpInfo实体对象
