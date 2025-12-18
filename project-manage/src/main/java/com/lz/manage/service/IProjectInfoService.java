@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 /**
  * 项目信息Service接口
- * 
+ *
  * @author YY
  * @date 2025-12-18
  */
@@ -18,7 +18,7 @@ public interface IProjectInfoService extends IService<ProjectInfo>
     //region mybatis代码
     /**
      * 查询项目信息
-     * 
+     *
      * @param id 项目信息主键
      * @return 项目信息
      */
@@ -26,7 +26,7 @@ public interface IProjectInfoService extends IService<ProjectInfo>
 
     /**
      * 查询项目信息列表
-     * 
+     *
      * @param projectInfo 项目信息
      * @return 项目信息集合
      */
@@ -34,7 +34,7 @@ public interface IProjectInfoService extends IService<ProjectInfo>
 
     /**
      * 新增项目信息
-     * 
+     *
      * @param projectInfo 项目信息
      * @return 结果
      */
@@ -42,7 +42,7 @@ public interface IProjectInfoService extends IService<ProjectInfo>
 
     /**
      * 修改项目信息
-     * 
+     *
      * @param projectInfo 项目信息
      * @return 结果
      */
@@ -50,7 +50,7 @@ public interface IProjectInfoService extends IService<ProjectInfo>
 
     /**
      * 批量删除项目信息
-     * 
+     *
      * @param ids 需要删除的项目信息主键集合
      * @return 结果
      */
@@ -58,7 +58,7 @@ public interface IProjectInfoService extends IService<ProjectInfo>
 
     /**
      * 删除项目信息信息
-     * 
+     *
      * @param id 项目信息主键
      * @return 结果
      */
@@ -89,4 +89,9 @@ public interface IProjectInfoService extends IService<ProjectInfo>
      * @return 结果
      */
     public String importProjectInfoData(List<ProjectInfo> projectInfoList, Boolean isUpdateSupport, String operName);
+
+    /**
+     * 自动更新项目状态
+     */
+    void autoUpdateProjectStatus();
 }

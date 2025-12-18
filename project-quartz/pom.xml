@@ -35,6 +35,11 @@
             <artifactId>project-common</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.lz</groupId>
+            <artifactId>project-manage</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

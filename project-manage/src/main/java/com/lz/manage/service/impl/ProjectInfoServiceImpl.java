@@ -1,5 +1,6 @@
 package com.lz.manage.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.lz.common.core.domain.entity.SysUser;
@@ -242,6 +243,21 @@ public class ProjectInfoServiceImpl extends ServiceImpl<ProjectInfoMapper, Proje
             successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
         }
         return successMsg.toString();
+    }
+
+    @Override
+    public void autoUpdateProjectStatus() {
+        //查询到所有未结束的项目
+        List<ProjectInfo> projectInfos = this.list(new LambdaQueryWrapper<ProjectInfo>()
+                .ne(ProjectInfo::getProjectStatus, ProjectStatusEnum.PROJECT_STATUS_2.getValue()));
+        for (ProjectInfo projectInfo : projectInfos) {
+            try {
+                initData(projectInfo);
+            } catch (Exception e) {
+                log.error("项目信息自动更新项目状态异常：{},{}", projectInfo.getId(),projectInfo.getProjectName());
+            }
+        }
+        this.updateBatchById(projectInfos);
     }
 
 }
