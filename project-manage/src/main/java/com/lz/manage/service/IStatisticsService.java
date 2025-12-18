@@ -1,6 +1,7 @@
 package com.lz.manage.service;
 
 import com.lz.manage.model.domain.ProjectInfo;
+import com.lz.manage.model.statistics.vo.BarStatisticsVo;
 import com.lz.manage.model.statistics.vo.PieStatisticsVo;
 
 import java.util.List;
@@ -21,4 +22,6 @@ public interface IStatisticsService {
      * @return 项目统计
      */
     List<PieStatisticsVo> projectStatistics(ProjectInfo projectInfo);
+
+    BarStatisticsVo signUpStatistics(ProjectInfo projectInfo);
 }

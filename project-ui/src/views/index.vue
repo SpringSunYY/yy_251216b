@@ -43,7 +43,7 @@
       </el-col>
       <el-col :span="12">
         <div class="chart-wrapper">
-          <BarAutoCarouselCharts/>
+          <BarAutoCarouselCharts :chart-data="signUpStatisticsData" :chart-name="signUpStatisticsName"/>
         </div>
       </el-col>
     </el-row>
@@ -204,7 +204,7 @@ import {listProjectInfo} from "@/api/manage/projectInfo";
 import {addSignUpInfo} from "@/api/manage/signUpInfo";
 import PieChart from "@/components/Echarts/PieChart.vue";
 import BarAutoCarouselCharts from "@/components/Echarts/BarAutoCarouselCharts.vue";
-import {projectStatistics} from "@/api/manage/statistics";
+import {projectStatistics, signUpStatistics} from "@/api/manage/statistics";
 import {checkPermi} from "@/utils/permission";
 
 export default {
@@ -216,6 +216,8 @@ export default {
       isStatistics: false,
       projectStatisticsData: [],
       projectStatisticsName: "项目报名统计",
+      signUpStatisticsData: [],
+      signUpStatisticsName: "项目报名统计",
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -265,7 +267,7 @@ export default {
     };
   },
   created() {
-    this.isStatistics=checkPermi(["manage:statistics"])
+    this.isStatistics = checkPermi(["manage:statistics"])
     this.getList(false);
     // 监听滚动做下拉加载
     if (typeof window !== "undefined") {
@@ -280,14 +282,19 @@ export default {
   },
   methods: {
     getStatisticsData() {
-      if (this.isStatistics){
+      if (this.isStatistics) {
         this.getProjectStatisticsData()
+        this.getSignUpStatisticsData()
       }
     },
     getProjectStatisticsData() {
-
       projectStatistics(this.queryParams).then(res => {
         this.projectStatisticsData = res.data;
+      })
+    },
+    getSignUpStatisticsData() {
+      signUpStatistics(this.queryParams).then(res => {
+        this.signUpStatisticsData = res.data;
       })
     },
     /** 时间格式化 */

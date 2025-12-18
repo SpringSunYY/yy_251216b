@@ -6,6 +6,7 @@ import com.lz.manage.model.domain.ProjectInfo;
 import com.lz.manage.model.dto.projectInfo.ProjectInfoQuery;
 import com.lz.manage.service.IStatisticsService;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,9 +28,16 @@ public class StatisticsController extends BaseController {
     private IStatisticsService statisticsService;
 
     @PreAuthorize("@ss.hasPermi('manage:statistics')")
-    @RequestMapping("/project")
+    @GetMapping("/project")
     public AjaxResult projectStatistics(ProjectInfoQuery projectInfoQuery) {
         ProjectInfo projectInfo = ProjectInfoQuery.queryToObj(projectInfoQuery);
         return success(statisticsService.projectStatistics(projectInfo));
+    }
+
+    @PreAuthorize("@ss.hasPermi('manage:statistics')")
+    @GetMapping("/signUp")
+    public AjaxResult signUpStatistics(ProjectInfoQuery projectInfoQuery) {
+        ProjectInfo projectInfo = ProjectInfoQuery.queryToObj(projectInfoQuery);
+        return success(statisticsService.signUpStatistics(projectInfo));
     }
 }
