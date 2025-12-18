@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 /**
  * 报名Service接口
- * 
+ *
  * @author YY
  * @date 2025-12-18
  */
@@ -18,7 +18,7 @@ public interface ISignUpInfoService extends IService<SignUpInfo>
     //region mybatis代码
     /**
      * 查询报名
-     * 
+     *
      * @param id 报名主键
      * @return 报名
      */
@@ -26,7 +26,7 @@ public interface ISignUpInfoService extends IService<SignUpInfo>
 
     /**
      * 查询报名列表
-     * 
+     *
      * @param signUpInfo 报名
      * @return 报名集合
      */
@@ -34,7 +34,7 @@ public interface ISignUpInfoService extends IService<SignUpInfo>
 
     /**
      * 新增报名
-     * 
+     *
      * @param signUpInfo 报名
      * @return 结果
      */
@@ -42,15 +42,22 @@ public interface ISignUpInfoService extends IService<SignUpInfo>
 
     /**
      * 修改报名
-     * 
+     *
      * @param signUpInfo 报名
      * @return 结果
      */
     public int updateSignUpInfo(SignUpInfo signUpInfo);
 
+
+    /**
+     * 生和报名
+     * @param signUpInfo 报名
+     * @return
+     */
+    int auditSignUpInfo(SignUpInfo signUpInfo);
     /**
      * 批量删除报名
-     * 
+     *
      * @param ids 需要删除的报名主键集合
      * @return 结果
      */
@@ -58,7 +65,7 @@ public interface ISignUpInfoService extends IService<SignUpInfo>
 
     /**
      * 删除报名信息
-     * 
+     *
      * @param id 报名主键
      * @return 结果
      */

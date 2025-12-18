@@ -61,7 +61,8 @@
           size="mini"
           @click="handleAdd"
           v-hasPermi="['manage:signUpInfo:add']"
-        >新增</el-button>
+        >新增
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -72,7 +73,8 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['manage:signUpInfo:edit']"
-        >修改</el-button>
+        >修改
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -83,7 +85,8 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['manage:signUpInfo:remove']"
-        >删除</el-button>
+        >删除
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -93,7 +96,8 @@
           size="mini"
           @click="handleImport"
           v-hasPermi="['manage:signUpInfo:import']"
-        >导入</el-button>
+        >导入
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -103,46 +107,53 @@
           size="mini"
           @click="handleExport"
           v-hasPermi="['manage:signUpInfo:export']"
-        >导出</el-button>
+        >导出
+        </el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="signUpInfoList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="报名编号" align="center" v-if="columns[0].visible" prop="id" />
-        <el-table-column label="项目" :show-overflow-tooltip="true" align="center" v-if="columns[1].visible" prop="projectId" />
-        <el-table-column label="用户" :show-overflow-tooltip="true" align="center" v-if="columns[2].visible" prop="userId" />
-        <el-table-column label="报名原因" :show-overflow-tooltip="true" align="center" v-if="columns[3].visible" prop="reason" />
-        <el-table-column label="报名时间" align="center" v-if="columns[4].visible" prop="signUpTime" width="180">
+      <el-table-column type="selection" width="55" align="center"/>
+      <el-table-column label="报名编号" align="center" v-if="columns[0].visible" prop="id"/>
+      <el-table-column label="项目" :show-overflow-tooltip="true" align="center" v-if="columns[1].visible"
+                       prop="projectId"/>
+      <el-table-column label="用户" :show-overflow-tooltip="true" align="center" v-if="columns[2].visible"
+                       prop="userId"/>
+      <el-table-column label="报名原因" :show-overflow-tooltip="true" align="center" v-if="columns[3].visible"
+                       prop="reason"/>
+      <el-table-column label="报名时间" align="center" v-if="columns[4].visible" prop="signUpTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.signUpTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-        <el-table-column label="报名状态" align="center" v-if="columns[5].visible" prop="signUpStatus">
+      <el-table-column label="报名状态" align="center" v-if="columns[5].visible" prop="signUpStatus">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.sign_up_status" :value="scope.row.signUpStatus"/>
         </template>
       </el-table-column>
-        <el-table-column label="审核用户" :show-overflow-tooltip="true" align="center" v-if="columns[6].visible" prop="auditUserId" />
-        <el-table-column label="审核时间" align="center" v-if="columns[7].visible" prop="auditTime" width="180">
+      <el-table-column label="审核用户" :show-overflow-tooltip="true" align="center" v-if="columns[6].visible"
+                       prop="auditUserId"/>
+      <el-table-column label="审核时间" align="center" v-if="columns[7].visible" prop="auditTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.auditTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-        <el-table-column label="审核原因" :show-overflow-tooltip="true" align="center" v-if="columns[8].visible" prop="auditRemark" />
-        <el-table-column label="描述" :show-overflow-tooltip="true" align="center" v-if="columns[9].visible" prop="remark" />
-        <el-table-column label="创建时间" align="center" v-if="columns[10].visible" prop="createTime" width="180">
+      <el-table-column label="审核原因" :show-overflow-tooltip="true" align="center" v-if="columns[8].visible"
+                       prop="auditRemark"/>
+      <el-table-column label="描述" :show-overflow-tooltip="true" align="center" v-if="columns[9].visible"
+                       prop="remark"/>
+      <el-table-column label="创建时间" align="center" v-if="columns[10].visible" prop="createTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-        <el-table-column label="更新时间" align="center" v-if="columns[11].visible" prop="updateTime" width="180">
+      <el-table-column label="更新时间" align="center" v-if="columns[11].visible" prop="updateTime" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
             size="mini"
@@ -150,14 +161,24 @@
             icon="el-icon-edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['manage:signUpInfo:edit']"
-          >修改</el-button>
+          >修改
+          </el-button>
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-edit"
+            @click="handleAudit(scope.row)"
+            v-hasPermi="['manage:signUpInfo:audit']"
+          >审核
+          </el-button>
           <el-button
             size="mini"
             type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['manage:signUpInfo:remove']"
-          >删除</el-button>
+          >删除
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -173,48 +194,8 @@
     <!-- 添加或修改报名对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="项目" prop="projectId">
-          <el-input v-model="form.projectId" placeholder="请输入项目" />
-        </el-form-item>
-        <el-form-item label="用户" prop="userId">
-          <el-input v-model="form.userId" placeholder="请输入用户" />
-        </el-form-item>
-        <el-form-item label="报名原因" prop="reason">
-          <el-input v-model="form.reason" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="报名时间" prop="signUpTime">
-          <el-date-picker clearable
-            v-model="form.signUpTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择报名时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="报名状态" prop="signUpStatus">
-          <el-radio-group v-model="form.signUpStatus">
-            <el-radio
-              v-for="dict in dict.type.sign_up_status"
-              :key="dict.value"
-              :label="dict.value"
-            >{{dict.label}}</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="审核用户" prop="auditUserId">
-          <el-input v-model="form.auditUserId" placeholder="请输入审核用户" />
-        </el-form-item>
-        <el-form-item label="审核时间" prop="auditTime">
-          <el-date-picker clearable
-            v-model="form.auditTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择审核时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="审核原因" prop="auditRemark">
-          <el-input v-model="form.auditRemark" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
         <el-form-item label="描述" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"/>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -223,17 +204,48 @@
       </div>
     </el-dialog>
 
+    <!-- 添加或修改报名对话框 -->
+    <el-dialog :title="title" :visible.sync="openAudit" width="500px" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+        <el-form-item label="报名状态" prop="signUpStatus">
+          <el-radio-group v-model="form.signUpStatus">
+            <el-radio
+              v-for="dict in dict.type.sign_up_status"
+              :key="dict.value"
+              :label="dict.value"
+            >{{ dict.label }}
+            </el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="审核原因" prop="auditRemark">
+          <el-input v-model="form.auditRemark" type="textarea" placeholder="请输入内容"/>
+        </el-form-item>
+        <el-form-item label="描述" prop="remark">
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"/>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitFormAudit">确 定</el-button>
+        <el-button @click="cancel">取 消</el-button>
+      </div>
+    </el-dialog>
+
     <!-- 报名导入对话框 -->
     <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
-      <el-upload ref="upload" :limit="1" accept=".xlsx, .xls" :headers="upload.headers" :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading" :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
+      <el-upload ref="upload" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
+                 :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading"
+                 :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
         <i class="el-icon-upload"></i>
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <div class="el-upload__tip text-center" slot="tip">
           <div class="el-upload__tip" slot="tip">
-            <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的报名数据
+            <el-checkbox v-model="upload.updateSupport"/>
+            是否更新已经存在的报名数据
           </div>
           <span>仅允许导入xls、xlsx格式文件。</span>
-          <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">下载模板</el-link>
+          <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
+                   @click="importTemplate">下载模板
+          </el-link>
         </div>
       </el-upload>
       <div slot="footer" class="dialog-footer">
@@ -245,8 +257,16 @@
 </template>
 
 <script>
-import { listSignUpInfo, getSignUpInfo, delSignUpInfo, addSignUpInfo, updateSignUpInfo, importSignUpInfo, importTemplateSignUpInfo } from "@/api/manage/signUpInfo";
-import { getToken } from "@/utils/auth";
+import {
+  listSignUpInfo,
+  getSignUpInfo,
+  delSignUpInfo,
+  addSignUpInfo,
+  updateSignUpInfo,
+  importSignUpInfo,
+  importTemplateSignUpInfo, auditSignUpInfo
+} from "@/api/manage/signUpInfo";
+import {getToken} from "@/utils/auth";
 
 export default {
   name: "SignUpInfo",
@@ -255,19 +275,19 @@ export default {
     return {
       //表格展示列
       columns: [
-        { key: 0, label: '报名编号', visible: true },
-          { key: 1, label: '项目', visible: true },
-          { key: 2, label: '用户', visible: true },
-          { key: 3, label: '报名原因', visible: true },
-          { key: 4, label: '报名时间', visible: true },
-          { key: 5, label: '报名状态', visible: true },
-          { key: 6, label: '审核用户', visible: true },
-          { key: 7, label: '审核时间', visible: true },
-          { key: 8, label: '审核原因', visible: true },
-          { key: 9, label: '描述', visible: true },
-          { key: 10, label: '创建时间', visible: true },
-          { key: 11, label: '更新时间', visible: true },
-        ],
+        {key: 0, label: '报名编号', visible: false},
+        {key: 1, label: '项目', visible: true},
+        {key: 2, label: '用户', visible: true},
+        {key: 3, label: '报名原因', visible: true},
+        {key: 4, label: '报名时间', visible: true},
+        {key: 5, label: '报名状态', visible: true},
+        {key: 6, label: '审核用户', visible: true},
+        {key: 7, label: '审核时间', visible: true},
+        {key: 8, label: '审核原因', visible: false},
+        {key: 9, label: '描述', visible: true},
+        {key: 10, label: '创建时间', visible: true},
+        {key: 11, label: '更新时间', visible: false},
+      ],
       // 遮罩层
       loading: true,
       // 选中数组
@@ -286,6 +306,7 @@ export default {
       title: "",
       // 是否显示弹出层
       open: false,
+      openAudit: false,
       // 更新时间时间范围
       daterangeCreateTime: [],
       // 查询参数
@@ -313,7 +334,7 @@ export default {
         // 是否更新已经存在的报名数据
         updateSupport: 0,
         // 设置上传的请求头部
-        headers: { Authorization: "Bearer " + getToken() },
+        headers: {Authorization: "Bearer " + getToken()},
         // 上传的地址
         url: process.env.VUE_APP_BASE_API + "/manage/signUpInfo/importData",
         // 下载模板的地址
@@ -322,22 +343,22 @@ export default {
       // 表单校验
       rules: {
         projectId: [
-          { required: true, message: "项目不能为空", trigger: "blur" }
+          {required: true, message: "项目不能为空", trigger: "blur"}
         ],
         userId: [
-          { required: true, message: "用户不能为空", trigger: "blur" }
+          {required: true, message: "用户不能为空", trigger: "blur"}
         ],
         signUpTime: [
-          { required: true, message: "报名时间不能为空", trigger: "blur" }
+          {required: true, message: "报名时间不能为空", trigger: "blur"}
         ],
         signUpStatus: [
-          { required: true, message: "报名状态不能为空", trigger: "change" }
+          {required: true, message: "报名状态不能为空", trigger: "change"}
         ],
         createTime: [
-          { required: true, message: "创建时间不能为空", trigger: "blur" }
+          {required: true, message: "创建时间不能为空", trigger: "blur"}
         ],
         updateTime: [
-          { required: true, message: "更新时间不能为空", trigger: "blur" }
+          {required: true, message: "更新时间不能为空", trigger: "blur"}
         ]
       }
     };
@@ -362,6 +383,7 @@ export default {
     },
     // 取消按钮
     cancel() {
+      this.openAudit = false;
       this.open = false;
       this.reset();
     },
@@ -397,7 +419,7 @@ export default {
     // 多选框选中数据
     handleSelectionChange(selection) {
       this.ids = selection.map(item => item.id)
-      this.single = selection.length!==1
+      this.single = selection.length !== 1
       this.multiple = !selection.length
     },
     /** 新增按钮操作 */
@@ -414,6 +436,16 @@ export default {
         this.form = response.data;
         this.open = true;
         this.title = "修改报名";
+      });
+    },
+    /** 审核按钮操作 */
+    handleAudit(row) {
+      this.reset();
+      const id = row.id || this.ids
+      getSignUpInfo(id).then(response => {
+        this.form = response.data;
+        this.openAudit = true;
+        this.title = "审核报名";
       });
     },
     /** 提交按钮 */
@@ -436,15 +468,23 @@ export default {
         }
       });
     },
+    submitFormAudit() {
+      auditSignUpInfo(this.form).then(response => {
+        this.$modal.msgSuccess("审核成功");
+        this.openAudit = false;
+        this.getList();
+      });
+    },
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除报名编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除报名编号为"' + ids + '"的数据项？').then(function () {
         return delSignUpInfo(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => {
+      });
     },
     /** 导出按钮操作 */
     handleExport() {
@@ -459,8 +499,7 @@ export default {
     },
     /** 下载模板操作 */
     importTemplate() {
-      this.download(this.upload.templateUrl, {
-      }, `signUpInfo_template_${new Date().getTime()}.xlsx`)
+      this.download(this.upload.templateUrl, {}, `signUpInfo_template_${new Date().getTime()}.xlsx`)
     },
     // 文件上传中处理
     handleFileUploadProgress(event, file, fileList) {
@@ -471,7 +510,7 @@ export default {
       this.upload.open = false;
       this.upload.isUploading = false;
       this.$refs.upload.clearFiles();
-      this.$alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + "</div>", "导入结果", { dangerouslyUseHTMLString: true });
+      this.$alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + "</div>", "导入结果", {dangerouslyUseHTMLString: true});
       this.getList();
     },
     // 提交上传文件

@@ -10,10 +10,13 @@ import com.lz.common.utils.StringUtils;
 import com.lz.common.utils.bean.BeanValidators;
 import com.lz.common.utils.spring.SpringUtils;
 import com.lz.manage.mapper.SignUpInfoMapper;
+import com.lz.manage.model.domain.ProjectInfo;
 import com.lz.manage.model.domain.SignUpInfo;
 import com.lz.manage.model.dto.signUpInfo.SignUpInfoQuery;
+import com.lz.manage.model.enums.ProjectStatusEnum;
 import com.lz.manage.model.enums.SignUpStatusEnum;
 import com.lz.manage.model.vo.signUpInfo.SignUpInfoVo;
+import com.lz.manage.service.IProjectInfoService;
 import com.lz.manage.service.ISignUpInfoService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,6 +44,9 @@ public class SignUpInfoServiceImpl extends ServiceImpl<SignUpInfoMapper, SignUpI
 
     @Resource
     private SignUpInfoMapper signUpInfoMapper;
+
+    @Resource
+    private IProjectInfoService projectInfoService;
 
     {
         validator = SpringUtils.getBean(Validator.class);
@@ -78,6 +84,7 @@ public class SignUpInfoServiceImpl extends ServiceImpl<SignUpInfoMapper, SignUpI
      */
     @Override
     public int insertSignUpInfo(SignUpInfo signUpInfo) {
+        vailProject(signUpInfo);
         signUpInfo.setUserId(SecurityUtils.getUserId());
         //查询用户是否已经报名此项目
         List<SignUpInfo> list = this.list(new LambdaQueryWrapper<SignUpInfo>()
@@ -91,6 +98,24 @@ public class SignUpInfoServiceImpl extends ServiceImpl<SignUpInfoMapper, SignUpI
         return signUpInfoMapper.insertSignUpInfo(signUpInfo);
     }
 
+    private ProjectInfo vailProject(SignUpInfo signUpInfo) {
+        ProjectInfo projectInfo = projectInfoService.selectProjectInfoById(signUpInfo.getProjectId());
+        if (StringUtils.isNull(projectInfo)) {
+            throw new ServiceException("项目不存在");
+        }
+        if (!projectInfo.getProjectStatus().equals(ProjectStatusEnum.PROJECT_STATUS_1.getValue())) {
+            throw new ServiceException("项目未开始或已结束");
+        }
+        //如果当前时间在结束时间之后
+        if (DateUtils.addDays(projectInfo.getEndTime(), 1).before(DateUtils.getNowDate())) {
+            projectInfo.setProjectStatus(ProjectStatusEnum.PROJECT_STATUS_2.getValue());
+        }
+        if (projectInfo.getQuotaLimit() <= projectInfo.getCurrentNumber()) {
+            throw new ServiceException("项目已满，不可报名");
+        }
+        return projectInfo;
+    }
+
     /**
      * 修改报名
      *
@@ -100,6 +125,24 @@ public class SignUpInfoServiceImpl extends ServiceImpl<SignUpInfoMapper, SignUpI
     @Override
     public int updateSignUpInfo(SignUpInfo signUpInfo) {
         signUpInfo.setUpdateTime(DateUtils.getNowDate());
+        return signUpInfoMapper.updateSignUpInfo(signUpInfo);
+    }
+
+    @Override
+    public int auditSignUpInfo(SignUpInfo signUpInfo) {
+        //首先查询是否已经审核成功
+        SignUpInfo auditSignUpInfo = this.selectSignUpInfoById(signUpInfo.getId());
+        if (SignUpStatusEnum.SIGN_UP_STATUS_1.getValue().equals(auditSignUpInfo.getSignUpStatus())) {
+            throw new ServiceException("用户已经审核成功");
+        }
+        //查询该报名
+        ProjectInfo projectInfo = vailProject(auditSignUpInfo);
+        if (signUpInfo.getSignUpStatus().equals(SignUpStatusEnum.SIGN_UP_STATUS_1.getValue())) {
+            projectInfo.setCurrentNumber(projectInfo.getCurrentNumber() + 1L);
+            projectInfoService.updateById(projectInfo);
+        }
+        signUpInfo.setAuditUserId(SecurityUtils.getUserId());
+        signUpInfo.setAuditTime(DateUtils.getNowDate());
         return signUpInfoMapper.updateSignUpInfo(signUpInfo);
     }
 

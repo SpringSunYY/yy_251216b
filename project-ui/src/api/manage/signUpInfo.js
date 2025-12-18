@@ -35,6 +35,15 @@ export function updateSignUpInfo(data) {
   })
 }
 
+//审核报名
+export function auditSignUpInfo(data) {
+  return request({
+    url: '/manage/signUpInfo/audit',
+    method: 'put',
+    data: data
+  })
+}
+
 // 删除报名
 export function delSignUpInfo(id) {
   return request({

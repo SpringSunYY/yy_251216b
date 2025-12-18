@@ -106,6 +106,17 @@ public class SignUpInfoController extends BaseController
     }
 
     /**
+     * 审核报名
+     */
+    @PreAuthorize("@ss.hasPermi('manage:signUpInfo:audit')")
+    @Log(title = "报名", businessType = BusinessType.UPDATE)
+    @PutMapping("/audit")
+    public AjaxResult audit(@RequestBody SignUpInfoEdit signUpInfoEdit){
+        SignUpInfo signUpInfo = SignUpInfoEdit.editToObj(signUpInfoEdit);
+        return toAjax(signUpInfoService.auditSignUpInfo(signUpInfo));
+    }
+
+    /**
      * 删除报名
      */
     @PreAuthorize("@ss.hasPermi('manage:signUpInfo:remove')")
