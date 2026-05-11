@@ -1,5 +1,6 @@
 package com.lz.mes.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.lz.common.core.domain.entity.SysUser;
@@ -236,15 +237,49 @@ public class ProcessReportEntryServiceImpl extends ServiceImpl<ProcessReportEntr
      * 导入工序报工数据录入数据
      *
      * @param processReportEntryList 工序报工数据录入数据列表
-     * @param isUpdateSupport        是否更新支持，如果已存在，则进行更新数据
-     * @param operName               操作用户
      * @return 结果
      */
     @Override
-    public String importProcessReportEntryData(List<ProcessReportEntry> processReportEntryList, Boolean isUpdateSupport, String operName) {
-        if (StringUtils.isNull(processReportEntryList) || processReportEntryList.size() == 0) {
+    public String importProcessReportEntryData(List<ProcessReportEntry> processReportEntryList, Long userId, String operName) {
+        if (StringUtils.isNull(processReportEntryList) || processReportEntryList.isEmpty()) {
             throw new ServiceException("导入工序报工数据录入数据不能为空！");
         }
+        //提取所有的报工单No
+        Set<String> reportNoSet = new HashSet<>();
+        for (int i = 0; i < processReportEntryList.size(); i++) {
+            int index = i+1;
+            ProcessReportEntry processReportEntry = processReportEntryList.get(i);
+            if (StringUtils.isEmpty(processReportEntry.getReportNo())) {
+                throw new ServiceException("第" + index + "行报工单编号不能为空！");
+            }
+            reportNoSet.add(processReportEntry.getReportNo());
+
+            //完成数量不能大于计划数量
+            ThrowUtils.throwIf(processReportEntry.getPlannedQty().compareTo(processReportEntry.getCompletedQty()) < 0, "完成数量不能大于计划数量");
+            //不合格数量=计划数量-完成数量
+            processReportEntry.setDefectQty(processReportEntry.getPlannedQty().subtract(processReportEntry.getCompletedQty()));
+
+        }
+
+        //查询到所有的no
+        List<ProcessScanReport> processScanReportList = processScanReportMapper.selectList(
+                new LambdaQueryWrapper<ProcessScanReport>()
+                        .in(ProcessScanReport::getReportNo, reportNoSet));
+        //对比no,查看哪个不存在,如果又不存在直接抛出异常
+        Set<String> noSet = processScanReportList.stream().map(ProcessScanReport::getReportNo).collect(Collectors.toSet());
+        // 找出提交的数据中哪些编号在数据库中不存在
+        Set<String> notExistNos = new HashSet<>(reportNoSet);
+        notExistNos.removeAll(noSet);
+
+        if (!notExistNos.isEmpty()){
+            String notExistNosStr = String.join("、", notExistNos);
+            throw new ServiceException(StringUtils.format("以下报工单编号不存在：{}", notExistNosStr));
+        }
+
+        //根据no转为map
+        Map<String, ProcessScanReport> processScanReportMap = processScanReportList.stream().collect(Collectors.toMap(ProcessScanReport::getReportNo, processScanReport -> processScanReport));
+
+
         int successNum = 0;
         int failureNum = 0;
         StringBuilder successMsg = new StringBuilder();
@@ -257,30 +292,30 @@ public class ProcessReportEntryServiceImpl extends ServiceImpl<ProcessReportEntr
                 if (StringUtils.isNotNull(id)) {
                     processReportEntryExist = processReportEntryMapper.selectProcessReportEntryById(id);
                 }
+                processReportEntry.setProcessName(processScanReportMap.get(processReportEntry.getReportNo()).getProcessName());
+                processReportEntry.setWorkOrderNo(processScanReportMap.get(processReportEntry.getReportNo()).getWorkOrderNo());
                 if (StringUtils.isNull(processReportEntryExist)) {
                     BeanValidators.validateWithException(validator, processReportEntry);
+
+                    processReportEntry.setUserId(userId);
                     processReportEntry.setCreateTime(DateUtils.getNowDate());
                     processReportEntryMapper.insertProcessReportEntry(processReportEntry);
                     successNum++;
                     String idStr = StringUtils.isNotNull(id) ? id.toString() : "新记录";
-                    successMsg.append("<br/>" + successNum + "、工序报工数据录入 " + idStr + " 导入成功");
-                } else if (isUpdateSupport) {
+                    successMsg.append("<br/>").append(successNum).append("、工序报工数据录入 ").append(idStr).append(" 导入成功");
+                } else{
                     BeanValidators.validateWithException(validator, processReportEntry);
                     processReportEntry.setUpdateTime(DateUtils.getNowDate());
                     processReportEntryMapper.updateProcessReportEntry(processReportEntry);
                     successNum++;
-                    successMsg.append("<br/>" + successNum + "、工序报工数据录入 " + id.toString() + " 更新成功");
-                } else {
-                    failureNum++;
-                    String idStr = StringUtils.isNotNull(id) ? id.toString() : "未知";
-                    failureMsg.append("<br/>" + failureNum + "、工序报工数据录入 " + idStr + " 已存在");
+                    successMsg.append("<br/>").append(successNum).append("、工序报工数据录入 ").append(id.toString()).append(" 更新成功");
                 }
             } catch (Exception e) {
                 failureNum++;
                 Long id = processReportEntry.getId();
                 String idStr = StringUtils.isNotNull(id) ? id.toString() : "未知";
                 String msg = "<br/>" + failureNum + "、工序报工数据录入 " + idStr + " 导入失败：";
-                failureMsg.append(msg + e.getMessage());
+                failureMsg.append(msg).append(e.getMessage());
                 log.error(msg, e);
             }
         }
@@ -289,6 +324,10 @@ public class ProcessReportEntryServiceImpl extends ServiceImpl<ProcessReportEntr
             throw new ServiceException(failureMsg.toString());
         } else {
             successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
+        }
+        //更新no
+        for (ProcessScanReport processScanReport : processScanReportList) {
+            this.updateReportData(processScanReport);
         }
         return successMsg.toString();
     }

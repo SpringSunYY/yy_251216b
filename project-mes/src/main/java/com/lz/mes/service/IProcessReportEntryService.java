@@ -84,9 +84,7 @@ public interface IProcessReportEntryService extends IService<ProcessReportEntry>
      * 导入工序报工数据录入数据
      *
      * @param processReportEntryList 工序报工数据录入数据列表
-     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
-     * @param operName 操作用户
      * @return 结果
      */
-    public String importProcessReportEntryData(List<ProcessReportEntry> processReportEntryList, Boolean isUpdateSupport, String operName);
+    public String importProcessReportEntryData(List<ProcessReportEntry> processReportEntryList, Long userId, String operName);
 }

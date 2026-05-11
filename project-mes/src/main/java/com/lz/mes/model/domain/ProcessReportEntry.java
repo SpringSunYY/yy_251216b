@@ -41,13 +41,13 @@ public class ProcessReportEntry implements Serializable {
     /**
      * 工单编号
      */
-    @Excel(name = "工单编号", type = Excel.Type.IMPORT)
+    @Excel(name = "工单编号", type = Excel.Type.EXPORT)
     private String workOrderNo;
 
     /**
      * 工序名称
      */
-    @Excel(name = "工序名称", type = Excel.Type.IMPORT)
+    @Excel(name = "工序名称", type = Excel.Type.EXPORT)
     private String processName;
 
     /**
@@ -147,7 +147,7 @@ public class ProcessReportEntry implements Serializable {
      */
     @Excel(name = "创建人", readConverterExp = "创建人", type = Excel.Type.EXPORT)
     private Long userId;
-    @Excel(name = "创建人", readConverterExp = "创建人", type = Excel.Type.IMPORT)
+    @Excel(name = "创建人", readConverterExp = "创建人", type = Excel.Type.EXPORT)
     @TableField(exist = false)
     private String userName;
 
@@ -155,14 +155,14 @@ public class ProcessReportEntry implements Serializable {
      * 创建时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "创建时间", width = 30, dateFormat = "yyyy-MM-dd", type = Excel.Type.IMPORT)
+    @Excel(name = "创建时间", width = 30, dateFormat = "yyyy-MM-dd", type = Excel.Type.EXPORT)
     private Date createTime;
 
     /**
      * 更新时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "更新时间", width = 30, dateFormat = "yyyy-MM-dd", type = Excel.Type.IMPORT)
+    @Excel(name = "更新时间", width = 30, dateFormat = "yyyy-MM-dd", type = Excel.Type.EXPORT)
     private Date updateTime;
 
     /**
