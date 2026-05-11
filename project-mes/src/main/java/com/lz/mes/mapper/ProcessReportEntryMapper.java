@@ -1,8 +1,11 @@
 package com.lz.mes.mapper;
 
 import java.util.List;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.lz.mes.model.domain.ProcessReportEntry;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.lz.mes.model.domain.ProcessScanReport;
 
 /**
  * 工序报工数据录入Mapper接口
@@ -59,4 +62,8 @@ public interface ProcessReportEntryMapper extends BaseMapper<ProcessReportEntry>
      * @return 结果
      */
     public int deleteProcessReportEntryByIds(Long[] ids);
+
+    default List<ProcessReportEntry> selectProcessReportEntryListByReportNo(ProcessScanReport processScanReportByReportNo){
+        return selectList(new QueryWrapper<ProcessReportEntry>().eq("report_no", processScanReportByReportNo.getReportNo()));
+    };
 }
