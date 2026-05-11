@@ -1,0 +1,256 @@
+package com.lz.mes.service.impl;
+
+import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.stream.Collectors;
+import javax.validation.Validator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.lz.common.utils.StringUtils;
+import com.lz.common.exception.ServiceException;
+import com.lz.common.utils.bean.BeanValidators;
+import com.lz.common.utils.spring.SpringUtils;
+import java.math.BigDecimal;
+import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.lz.common.utils.DateUtils;
+import javax.annotation.Resource;
+import org.springframework.stereotype.Service;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.lz.mes.mapper.ProcessReportEntryMapper;
+import com.lz.mes.model.domain.ProcessReportEntry;
+import com.lz.mes.service.IProcessReportEntryService;
+import com.lz.mes.model.dto.processReportEntry.ProcessReportEntryQuery;
+import com.lz.mes.model.vo.processReportEntry.ProcessReportEntryVo;
+
+/**
+ * 工序报工数据录入Service业务层处理
+ *
+ * @author YY
+ * @date 2026-05-11
+ */
+@Service
+public class ProcessReportEntryServiceImpl extends ServiceImpl<ProcessReportEntryMapper, ProcessReportEntry> implements IProcessReportEntryService
+{
+    private static final Logger log = LoggerFactory.getLogger(ProcessReportEntryServiceImpl.class);
+
+    /** 导入用户数据校验器 */
+    private static Validator validator;
+
+    @Resource
+    private ProcessReportEntryMapper processReportEntryMapper;
+
+    {
+        validator = SpringUtils.getBean(Validator.class);
+    }
+
+    //region mybatis代码
+    /**
+     * 查询工序报工数据录入
+     *
+     * @param id 工序报工数据录入主键
+     * @return 工序报工数据录入
+     */
+    @Override
+    public ProcessReportEntry selectProcessReportEntryById(Long id)
+    {
+        return processReportEntryMapper.selectProcessReportEntryById(id);
+    }
+
+    /**
+     * 查询工序报工数据录入列表
+     *
+     * @param processReportEntry 工序报工数据录入
+     * @return 工序报工数据录入
+     */
+    @Override
+    public List<ProcessReportEntry> selectProcessReportEntryList(ProcessReportEntry processReportEntry)
+    {
+        return processReportEntryMapper.selectProcessReportEntryList(processReportEntry);
+    }
+
+    /**
+     * 新增工序报工数据录入
+     *
+     * @param processReportEntry 工序报工数据录入
+     * @return 结果
+     */
+    @Override
+    public int insertProcessReportEntry(ProcessReportEntry processReportEntry)
+    {
+        processReportEntry.setCreateTime(DateUtils.getNowDate());
+        return processReportEntryMapper.insertProcessReportEntry(processReportEntry);
+    }
+
+    /**
+     * 修改工序报工数据录入
+     *
+     * @param processReportEntry 工序报工数据录入
+     * @return 结果
+     */
+    @Override
+    public int updateProcessReportEntry(ProcessReportEntry processReportEntry)
+    {
+        processReportEntry.setUpdateTime(DateUtils.getNowDate());
+        return processReportEntryMapper.updateProcessReportEntry(processReportEntry);
+    }
+
+    /**
+     * 批量删除工序报工数据录入
+     *
+     * @param ids 需要删除的工序报工数据录入主键
+     * @return 结果
+     */
+    @Override
+    public int deleteProcessReportEntryByIds(Long[] ids)
+    {
+        return processReportEntryMapper.deleteProcessReportEntryByIds(ids);
+    }
+
+    /**
+     * 删除工序报工数据录入信息
+     *
+     * @param id 工序报工数据录入主键
+     * @return 结果
+     */
+    @Override
+    public int deleteProcessReportEntryById(Long id)
+    {
+        return processReportEntryMapper.deleteProcessReportEntryById(id);
+    }
+    //endregion
+    @Override
+    public QueryWrapper<ProcessReportEntry> getQueryWrapper(ProcessReportEntryQuery processReportEntryQuery){
+        QueryWrapper<ProcessReportEntry> queryWrapper = new QueryWrapper<>();
+        //如果不使用params可以删除
+        Map<String, Object> params = processReportEntryQuery.getParams();
+        if (StringUtils.isNull(params)) {
+            params = new HashMap<>();
+        }
+        Long id = processReportEntryQuery.getId();
+        queryWrapper.eq( StringUtils.isNotNull(id),"id",id);
+
+        String reportNo = processReportEntryQuery.getReportNo();
+        queryWrapper.eq(StringUtils.isNotEmpty(reportNo) ,"report_no",reportNo);
+
+        String workOrderNo = processReportEntryQuery.getWorkOrderNo();
+        queryWrapper.eq(StringUtils.isNotEmpty(workOrderNo) ,"work_order_no",workOrderNo);
+
+        String processName = processReportEntryQuery.getProcessName();
+        queryWrapper.like(StringUtils.isNotEmpty(processName) ,"process_name",processName);
+
+        String materialName = processReportEntryQuery.getMaterialName();
+        queryWrapper.like(StringUtils.isNotEmpty(materialName) ,"material_name",materialName);
+
+        String specification = processReportEntryQuery.getSpecification();
+        queryWrapper.eq(StringUtils.isNotEmpty(specification) ,"specification",specification);
+
+        String employeeName = processReportEntryQuery.getEmployeeName();
+        queryWrapper.like(StringUtils.isNotEmpty(employeeName) ,"employee_name",employeeName);
+
+        String shiftName = processReportEntryQuery.getShiftName();
+        queryWrapper.like(StringUtils.isNotEmpty(shiftName) ,"shift_name",shiftName);
+
+        String qcResult = processReportEntryQuery.getQcResult();
+        queryWrapper.eq(StringUtils.isNotEmpty(qcResult) ,"qc_result",qcResult);
+
+        String qcStatus = processReportEntryQuery.getQcStatus();
+        queryWrapper.eq(StringUtils.isNotEmpty(qcStatus) ,"qc_status",qcStatus);
+
+        Long userId = processReportEntryQuery.getUserId();
+        queryWrapper.eq( StringUtils.isNotNull(userId),"user_id",userId);
+
+        Date createTime = processReportEntryQuery.getCreateTime();
+        queryWrapper.between(StringUtils.isNotNull(params.get("beginCreateTime"))&&StringUtils.isNotNull(params.get("endCreateTime")),"create_time",params.get("beginCreateTime"),params.get("endCreateTime"));
+
+        return queryWrapper;
+    }
+
+    @Override
+    public List<ProcessReportEntryVo> convertVoList(List<ProcessReportEntry> processReportEntryList) {
+        if (StringUtils.isEmpty(processReportEntryList)) {
+            return Collections.emptyList();
+        }
+        return processReportEntryList.stream().map(ProcessReportEntryVo::objToVo).collect(Collectors.toList());
+    }
+
+    /**
+     * 导入工序报工数据录入数据
+     *
+     * @param processReportEntryList 工序报工数据录入数据列表
+     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
+     * @param operName 操作用户
+     * @return 结果
+     */
+    @Override
+    public String importProcessReportEntryData(List<ProcessReportEntry> processReportEntryList, Boolean isUpdateSupport, String operName)
+    {
+        if (StringUtils.isNull(processReportEntryList) || processReportEntryList.size() == 0)
+        {
+            throw new ServiceException("导入工序报工数据录入数据不能为空！");
+        }
+        int successNum = 0;
+        int failureNum = 0;
+        StringBuilder successMsg = new StringBuilder();
+        StringBuilder failureMsg = new StringBuilder();
+        for (ProcessReportEntry processReportEntry : processReportEntryList)
+        {
+            try
+            {
+                // 验证是否存在这个工序报工数据录入
+                Long id = processReportEntry.getId();
+                ProcessReportEntry processReportEntryExist = null;
+                if (StringUtils.isNotNull(id))
+                {
+                    processReportEntryExist = processReportEntryMapper.selectProcessReportEntryById(id);
+                }
+                if (StringUtils.isNull(processReportEntryExist))
+                {
+                    BeanValidators.validateWithException(validator, processReportEntry);
+                    processReportEntry.setCreateTime(DateUtils.getNowDate());
+                    processReportEntryMapper.insertProcessReportEntry(processReportEntry);
+                    successNum++;
+                    String idStr = StringUtils.isNotNull(id) ? id.toString() : "新记录";
+                    successMsg.append("<br/>" + successNum + "、工序报工数据录入 " + idStr + " 导入成功");
+                }
+                else if (isUpdateSupport)
+                {
+                    BeanValidators.validateWithException(validator, processReportEntry);
+                    processReportEntry.setUpdateTime(DateUtils.getNowDate());
+                    processReportEntryMapper.updateProcessReportEntry(processReportEntry);
+                    successNum++;
+                    successMsg.append("<br/>" + successNum + "、工序报工数据录入 " + id.toString() + " 更新成功");
+                }
+                else
+                {
+                    failureNum++;
+                    String idStr = StringUtils.isNotNull(id) ? id.toString() : "未知";
+                    failureMsg.append("<br/>" + failureNum + "、工序报工数据录入 " + idStr + " 已存在");
+                }
+            }
+            catch (Exception e)
+            {
+                failureNum++;
+                Long id = processReportEntry.getId();
+                String idStr = StringUtils.isNotNull(id) ? id.toString() : "未知";
+                String msg = "<br/>" + failureNum + "、工序报工数据录入 " + idStr + " 导入失败：";
+                failureMsg.append(msg + e.getMessage());
+                log.error(msg, e);
+            }
+        }
+        if (failureNum > 0)
+        {
+            failureMsg.insert(0, "很抱歉，导入失败！共 " + failureNum + " 条数据格式不正确，错误如下：");
+            throw new ServiceException(failureMsg.toString());
+        }
+        else
+        {
+            successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
+        }
+        return successMsg.toString();
+    }
+
+}

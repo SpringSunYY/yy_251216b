@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lz.mes.mapper.ProcessReportEntryMapper">
+    
+    <resultMap type="ProcessReportEntry" id="ProcessReportEntryResult">
+        <result property="id"    column="id"    />
+        <result property="reportNo"    column="report_no"    />
+        <result property="workOrderNo"    column="work_order_no"    />
+        <result property="processName"    column="process_name"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="specification"    column="specification"    />
+        <result property="unit"    column="unit"    />
+        <result property="plannedQty"    column="planned_qty"    />
+        <result property="completedQty"    column="completed_qty"    />
+        <result property="defectQty"    column="defect_qty"    />
+        <result property="defectReason"    column="defect_reason"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="durationMinutes"    column="duration_minutes"    />
+        <result property="employeeName"    column="employee_name"    />
+        <result property="shiftName"    column="shift_name"    />
+        <result property="qcResult"    column="qc_result"    />
+        <result property="qcStatus"    column="qc_status"    />
+        <result property="remark"    column="remark"    />
+        <result property="userId"    column="user_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectProcessReportEntryVo">
+        select id, report_no, work_order_no, process_name, material_name, specification, unit, planned_qty, completed_qty, defect_qty, defect_reason, start_time, end_time, duration_minutes, employee_name, shift_name, qc_result, qc_status, remark, user_id, create_time, update_time from mes_process_report_entry
+    </sql>
+
+    <select id="selectProcessReportEntryList" parameterType="ProcessReportEntry" resultMap="ProcessReportEntryResult">
+        <include refid="selectProcessReportEntryVo"/>
+        <where>  
+            <if test="id != null "> and id = #{id}</if>
+            <if test="reportNo != null  and reportNo != ''"> and report_no = #{reportNo}</if>
+            <if test="workOrderNo != null  and workOrderNo != ''"> and work_order_no = #{workOrderNo}</if>
+            <if test="processName != null  and processName != ''"> and process_name like concat('%', #{processName}, '%')</if>
+            <if test="materialName != null  and materialName != ''"> and material_name like concat('%', #{materialName}, '%')</if>
+            <if test="specification != null  and specification != ''"> and specification = #{specification}</if>
+            <if test="employeeName != null  and employeeName != ''"> and employee_name like concat('%', #{employeeName}, '%')</if>
+            <if test="shiftName != null  and shiftName != ''"> and shift_name like concat('%', #{shiftName}, '%')</if>
+            <if test="qcResult != null  and qcResult != ''"> and qc_result = #{qcResult}</if>
+            <if test="qcStatus != null  and qcStatus != ''"> and qc_status = #{qcStatus}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and DATE_FORMAT(create_time, '%Y-%m-%d') between #{params.beginCreateTime} and #{params.endCreateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectProcessReportEntryById" parameterType="Long" resultMap="ProcessReportEntryResult">
+        <include refid="selectProcessReportEntryVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertProcessReportEntry" parameterType="ProcessReportEntry" useGeneratedKeys="true" keyProperty="id">
+        insert into mes_process_report_entry
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportNo != null and reportNo != ''">report_no,</if>
+            <if test="workOrderNo != null and workOrderNo != ''">work_order_no,</if>
+            <if test="processName != null and processName != ''">process_name,</if>
+            <if test="materialName != null">material_name,</if>
+            <if test="specification != null">specification,</if>
+            <if test="unit != null">unit,</if>
+            <if test="plannedQty != null">planned_qty,</if>
+            <if test="completedQty != null">completed_qty,</if>
+            <if test="defectQty != null">defect_qty,</if>
+            <if test="defectReason != null">defect_reason,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="durationMinutes != null">duration_minutes,</if>
+            <if test="employeeName != null">employee_name,</if>
+            <if test="shiftName != null">shift_name,</if>
+            <if test="qcResult != null and qcResult != ''">qc_result,</if>
+            <if test="qcStatus != null and qcStatus != ''">qc_status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportNo != null and reportNo != ''">#{reportNo},</if>
+            <if test="workOrderNo != null and workOrderNo != ''">#{workOrderNo},</if>
+            <if test="processName != null and processName != ''">#{processName},</if>
+            <if test="materialName != null">#{materialName},</if>
+            <if test="specification != null">#{specification},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="plannedQty != null">#{plannedQty},</if>
+            <if test="completedQty != null">#{completedQty},</if>
+            <if test="defectQty != null">#{defectQty},</if>
+            <if test="defectReason != null">#{defectReason},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="durationMinutes != null">#{durationMinutes},</if>
+            <if test="employeeName != null">#{employeeName},</if>
+            <if test="shiftName != null">#{shiftName},</if>
+            <if test="qcResult != null and qcResult != ''">#{qcResult},</if>
+            <if test="qcStatus != null and qcStatus != ''">#{qcStatus},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProcessReportEntry" parameterType="ProcessReportEntry">
+        update mes_process_report_entry
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportNo != null and reportNo != ''">report_no = #{reportNo},</if>
+            <if test="workOrderNo != null and workOrderNo != ''">work_order_no = #{workOrderNo},</if>
+            <if test="processName != null and processName != ''">process_name = #{processName},</if>
+            <if test="materialName != null">material_name = #{materialName},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="plannedQty != null">planned_qty = #{plannedQty},</if>
+            <if test="completedQty != null">completed_qty = #{completedQty},</if>
+            <if test="defectQty != null">defect_qty = #{defectQty},</if>
+            <if test="defectReason != null">defect_reason = #{defectReason},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="durationMinutes != null">duration_minutes = #{durationMinutes},</if>
+            <if test="employeeName != null">employee_name = #{employeeName},</if>
+            <if test="shiftName != null">shift_name = #{shiftName},</if>
+            <if test="qcResult != null and qcResult != ''">qc_result = #{qcResult},</if>
+            <if test="qcStatus != null and qcStatus != ''">qc_status = #{qcStatus},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProcessReportEntryById" parameterType="Long">
+        delete from mes_process_report_entry where id = #{id}
+    </delete>
+
+    <delete id="deleteProcessReportEntryByIds" parameterType="String">
+        delete from mes_process_report_entry where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

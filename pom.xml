@@ -240,6 +240,12 @@
                 <version>${project.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.lz</groupId>
+                <artifactId>project-mes</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -251,6 +257,7 @@
         <module>project-generator</module>
         <module>project-common</module>
         <module>project-manage</module>
+        <module>project-mes</module>
     </modules>
     <packaging>pom</packaging>
 

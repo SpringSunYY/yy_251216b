@@ -66,6 +66,11 @@
             <artifactId>project-manage</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.lz</groupId>
+            <artifactId>project-mes</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
