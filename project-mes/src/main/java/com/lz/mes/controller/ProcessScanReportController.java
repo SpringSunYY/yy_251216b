@@ -122,12 +122,13 @@ public class ProcessScanReportController extends BaseController
     @PreAuthorize("@ss.hasPermi('mes:processScanReport:import')")
     @Log(title = "工序扫码报工", businessType = BusinessType.IMPORT)
     @PostMapping("/importData")
-    public AjaxResult importData(MultipartFile file, boolean updateSupport) throws Exception
+    public AjaxResult importData(MultipartFile file) throws Exception
     {
         ExcelUtil<ProcessScanReport> util = new ExcelUtil<ProcessScanReport>(ProcessScanReport.class);
         List<ProcessScanReport> processScanReportList = util.importExcel(file.getInputStream());
-        String operName = getUsername();
-        String message = processScanReportService.importProcessScanReportData(processScanReportList, updateSupport, operName);
+        Long operUserId = getUserId();
+        String operUserName = getUsername();
+        String message = processScanReportService.importProcessScanReportData(processScanReportList, operUserId, operUserName);
         return success(message);
     }
 

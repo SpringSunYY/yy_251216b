@@ -215,12 +215,10 @@ public class ProcessScanReportServiceImpl extends ServiceImpl<ProcessScanReportM
      * 导入工序扫码报工数据
      *
      * @param processScanReportList 工序扫码报工数据列表
-     * @param isUpdateSupport       是否更新支持，如果已存在，则进行更新数据
-     * @param operName              操作用户
      * @return 结果
      */
     @Override
-    public String importProcessScanReportData(List<ProcessScanReport> processScanReportList, Boolean isUpdateSupport, String operName) {
+    public String importProcessScanReportData(List<ProcessScanReport> processScanReportList, Long userId, String username) {
         if (StringUtils.isNull(processScanReportList) || processScanReportList.isEmpty()) {
             throw new ServiceException("导入工序扫码报工数据不能为空！");
         }
@@ -238,28 +236,39 @@ public class ProcessScanReportServiceImpl extends ServiceImpl<ProcessScanReportM
                 }
                 if (StringUtils.isNull(processScanReportExist)) {
                     BeanValidators.validateWithException(validator, processScanReport);
+                    //查询编号是否存在
+                    ProcessScanReport processScanReportByReportNo = processScanReportMapper.selectProcessScanReportByReportNo(processScanReport.getReportNo());
+                    if (StringUtils.isNotNull(processScanReportByReportNo)) {
+                        failureNum++;
+                        failureMsg.append("<br/>").append(failureNum).append("、编号 ").append(processScanReport.getReportNo()).append(" 已存在");
+                        continue;
+                    }
                     processScanReport.setCreateTime(DateUtils.getNowDate());
+                    processScanReport.setUserId(userId);
                     processScanReportMapper.insertProcessScanReport(processScanReport);
                     successNum++;
                     String idStr = StringUtils.isNotNull(id) ? id.toString() : "新记录";
-                    successMsg.append("<br/>" + successNum + "、工序扫码报工 " + idStr + " 导入成功");
-                } else if (isUpdateSupport) {
+                    successMsg.append("<br/>").append(successNum).append("、工序扫码报工 ").append(idStr).append(" 导入成功");
+                } else {
                     BeanValidators.validateWithException(validator, processScanReport);
+                    //查询编号是否存在
+                    ProcessScanReport processScanReportByReportNo = processScanReportMapper.selectProcessScanReportByReportNo(processScanReport.getReportNo());
+                    if (StringUtils.isNotNull(processScanReportByReportNo) && !processScanReportByReportNo.getId().equals(processScanReport.getId())) {
+                        failureNum++;
+                        failureMsg.append("<br/>").append(failureNum).append("、编号 ").append(processScanReport.getReportNo()).append(" 已存在");
+                        continue;
+                    }
                     processScanReport.setUpdateTime(DateUtils.getNowDate());
                     processScanReportMapper.updateProcessScanReport(processScanReport);
                     successNum++;
-                    successMsg.append("<br/>" + successNum + "、工序扫码报工 " + id.toString() + " 更新成功");
-                } else {
-                    failureNum++;
-                    String idStr = StringUtils.isNotNull(id) ? id.toString() : "未知";
-                    failureMsg.append("<br/>" + failureNum + "、工序扫码报工 " + idStr + " 已存在");
+                    successMsg.append("<br/>").append(successNum).append("、工序扫码报工 ").append(id.toString()).append(" 更新成功");
                 }
             } catch (Exception e) {
                 failureNum++;
                 Long id = processScanReport.getId();
                 String idStr = StringUtils.isNotNull(id) ? id.toString() : "未知";
                 String msg = "<br/>" + failureNum + "、工序扫码报工 " + idStr + " 导入失败：";
-                failureMsg.append(msg + e.getMessage());
+                failureMsg.append(msg).append(e.getMessage());
                 log.error(msg, e);
             }
         }

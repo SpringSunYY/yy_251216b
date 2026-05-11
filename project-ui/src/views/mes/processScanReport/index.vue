@@ -91,14 +91,14 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-<!--      <el-form-item label="创建人" prop="userId">-->
-<!--        <el-input-->
-<!--          v-model="queryParams.userId"-->
-<!--          placeholder="请输入创建人"-->
-<!--          clearable-->
-<!--          @keyup.enter.native="handleQuery"-->
-<!--        />-->
-<!--      </el-form-item>-->
+      <!--      <el-form-item label="创建人" prop="userId">-->
+      <!--        <el-input-->
+      <!--          v-model="queryParams.userId"-->
+      <!--          placeholder="请输入创建人"-->
+      <!--          clearable-->
+      <!--          @keyup.enter.native="handleQuery"-->
+      <!--        />-->
+      <!--      </el-form-item>-->
       <el-form-item label="创建时间">
         <el-date-picker
           v-model="daterangeCreateTime"
@@ -307,21 +307,21 @@
               <el-input v-model="form.serialNo" placeholder="请输入序列号"/>
             </el-form-item>
           </el-col>
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="报工数量" prop="reportQty">-->
-<!--              <el-input-number :min="0" style="width: 100%" v-model="form.reportQty" placeholder="请输入报工数量" @change="calcUnqualified"/>-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="合格数量" prop="qualifiedQty">-->
-<!--              <el-input-number :min="0" :max="form.reportQty || 0" style="width: 100%" v-model="form.qualifiedQty" placeholder="请输入合格数量" @change="calcUnqualified"/>-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="不合格数" prop="unqualifiedQty">-->
-<!--              <el-input :readonly="true" v-model="form.unqualifiedQty" placeholder="自动计算"/>-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
+          <!--          <el-col :span="12">-->
+          <!--            <el-form-item label="报工数量" prop="reportQty">-->
+          <!--              <el-input-number :min="0" style="width: 100%" v-model="form.reportQty" placeholder="请输入报工数量" @change="calcUnqualified"/>-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
+          <!--          <el-col :span="12">-->
+          <!--            <el-form-item label="合格数量" prop="qualifiedQty">-->
+          <!--              <el-input-number :min="0" :max="form.reportQty || 0" style="width: 100%" v-model="form.qualifiedQty" placeholder="请输入合格数量" @change="calcUnqualified"/>-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
+          <!--          <el-col :span="12">-->
+          <!--            <el-form-item label="不合格数" prop="unqualifiedQty">-->
+          <!--              <el-input :readonly="true" v-model="form.unqualifiedQty" placeholder="自动计算"/>-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
           <el-col :span="12">
             <el-form-item label="报工状态" prop="reportStatus">
               <el-radio-group v-model="form.reportStatus">
@@ -370,15 +370,11 @@
     <!-- 工序扫码报工导入对话框 -->
     <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body>
       <el-upload ref="upload" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
-                 :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading"
+                 :action="upload.url " :disabled="upload.isUploading"
                  :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
         <i class="el-icon-upload"></i>
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <div class="el-upload__tip text-center" slot="tip">
-          <div class="el-upload__tip" slot="tip">
-            <el-checkbox v-model="upload.updateSupport"/>
-            是否更新已经存在的工序扫码报工数据
-          </div>
           <span>仅允许导入xls、xlsx格式文件。</span>
           <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
                    @click="importTemplate">下载模板
@@ -504,7 +500,7 @@ export default {
           {required: true, message: "工序名称不能为空", trigger: "blur"}
         ],
         barcode: [
-          {required: true, message: "扫码条码不能为空", trigger: "blur"}
+          {required: false, message: "扫码条码不能为空", trigger: "blur"}
         ],
         reportQty: [
           {required: true, message: "报工数量不能为空", trigger: "blur"}

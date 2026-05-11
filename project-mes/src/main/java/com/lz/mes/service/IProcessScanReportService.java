@@ -84,9 +84,7 @@ public interface IProcessScanReportService extends IService<ProcessScanReport>
      * 导入工序扫码报工数据
      *
      * @param processScanReportList 工序扫码报工数据列表
-     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
-     * @param operName 操作用户
      * @return 结果
      */
-    public String importProcessScanReportData(List<ProcessScanReport> processScanReportList, Boolean isUpdateSupport, String operName);
+    public String importProcessScanReportData(List<ProcessScanReport> processScanReportList,Long userId, String username);
 }
